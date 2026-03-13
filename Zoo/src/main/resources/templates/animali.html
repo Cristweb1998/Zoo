@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Animali Zoo</title>
+</head>
+
+<body>
+
+<h1>Lista Animali</h1>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Nome</th>
+<th>Peso</th>
+<th>DataDiNascita</th>
+<th>Specie</th>
+</tr>
+
+<tr th:each="a : ${animali}">
+<td th:text="${a.id}"></td>
+<td th:text="${a.nome}"></td>
+<td th:text="${a.peso}"></td>
+<td th:text="${a.dataDiNascita}"></td>
+<td th:text="${a.specie.nome}"></td>
+   <td>
+    <form th:action="@{/animali-elimina/{id}(id=${a.id})}" method="post" style="display:inline">
+       <button type="submit">Elimina</button>
+    </form> 
+   </td>
+</tr>
+
+</table>
+
+<h1>Aggiungi Animale</h1>
+
+<form th:action="@{/animali-aggiorna}" th:object="${animaleForm}" method="post">
+
+<label>Nome:</label>
+<input type="text" th:field="*{nome}" required />
+
+<label>Peso:</label>
+<input type="number" step="0.01" th:field="*{peso}" required />
+
+<label>Data di nascita:</label>
+<input type= "date" th:field= "*{dataDiNascita}" required />
+
+<label>Specie:</label>
+<select th:field="*{specie.idSpecie}" required>
+<option th:each="s : ${specieList}"
+        th:value="${s.idSpecie}"
+        th:text="${s.nome}">
+</option>
+</select>
+
+<button type="submit">Aggiungi</button>
+
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Specie Zoo</title>
+</head>
+
+<body>
+
+<h1>Lista Specie</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Habitat</th>
+    </tr>
+
+    <tr th:each="s : ${specie}">
+        <td th:text="${s.idSpecie}"></td>
+        <td th:text="${s.nome}"></td>
+        <td th:text="${s.habitat}"></td>   
+        <td> 
+         <form th:action="@{/specie-elimina/{id}(id=${s.idSpecie})}" method="post" style="display:inline">
+           <button type="submit">Elimina</button>
+        </form>
+      </td>          
+    </tr>
+</table>
+
+<h1>Aggiungi Specie</h1>
+
+<form th:action="@{/specie-aggiorna}" th:object="${specieForm}" method="post">
+    <label>Nome:</label>
+    <input type="text" th:field="*{nome}" required />
+
+    <label>Habitat:</label>
+    <input type="text" th:field="*{habitat}" />
+
+    <button type="submit">Aggiungi</button>
+</form>
+
+
+
+</body>
+</html>
