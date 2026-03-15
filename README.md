@@ -1,70 +1,87 @@
-# Zoo Management System
+🦁 Zoo Management System
 
-Applicazione web sviluppata con Spring Boot per la gestione di animali e specie all'interno di uno zoo.
+Applicazione web sviluppata con Spring Boot per la gestione di animali e specie all'interno di uno zoo. Permette sia la gestione tramite interfaccia web sia tramite API REST JSON.
 
----
+⚡ Funzionalità
 
-## Funzionalità
+Visualizzazione, creazione e rimozione di specie
 
-L'applicazione permette di:
+Visualizzazione, creazione e rimozione di animali collegati alle specie
 
-- Visualizzare la lista delle specie
-- Aggiungere una nuova specie
-- Eliminare una specie
-- Visualizzare la lista degli animali
-- Aggiungere un animale associato ad una specie
-- Eliminare un animale
+Endpoint REST JSON per ottenere dati sulle specie e sugli animali
 
-Le entità Specie e Animale sono collegate tramite una relazione OneToMany utilizzando JPA / Hibernate.
+Architettura Spring Boot / JPA / Hibernate
 
----
+🛠 Tecnologie utilizzate
 
-## Tecnologie utilizzate:
-- Java  
-- Spring Boot  
-- Spring Data JPA  
-- Hibernate  
-- Thymeleaf  
-- MySQL  
-- Maven  
+Java 17
 
----
+Spring Boot 3
 
-## Struttura del progetto
+Spring Data JPA / Hibernate
 
-Il progetto segue la classica architettura Spring Boot:
+Thymeleaf
 
-- entity → classi che rappresentano le tabelle del database  
-- repository → accesso ai dati con Spring Data JPA  
-- controller → gestione delle richieste web  
-- templates → pagine HTML con Thymeleaf  
+MySQL
 
----
+Maven
 
-## Database
+📂 Struttura del progetto
+src/
+├── main/
+│   ├── java/com/example/zoo/
+│   │   ├── controller/       # Controller per gestire le richieste web
+│   │   ├── entity/           # Classi entità Specie e Animale
+│   │   └── repository/       # Repository JPA per DB
+│   └── resources/
+│       ├── templates/        # Pagine HTML con Thymeleaf
+│       └── application.properties
+├── test/
+│   └── java/com/example/zoo/ # Test unitari
+database/
+└── zoo.sql                    # Script per creare il database
 
-Nel progetto è incluso lo script SQL per creare il database che si trova nella cartella database.
+💾 Database
 
-## Avvio del progetto
+Incluso script SQL database/zoo.sql per creare le tabelle e le relazioni tra Specie e Animale.
 
-1. Clonare il repository
-2. Importare il progetto in un IDE Java (es. Eclipse,intellij,ecc.)
-3. Configurare il database nel file application.properties
-4. Avviare l'applicazione Spring Boot
-5. aprire il browser alle pagine
+🚀 Avvio del progetto
 
-## Pagine dell'applicazione
+Clonare il repository
 
-Dopo aver avviato il progetto, è possibile accedere alle seguenti pagine:
+Importare il progetto in un IDE Java (Eclipse, IntelliJ ecc.)
 
- Gestione specie
- - Pagina principale per la gestione delle specie: creazione, modifica e rimozione.
- URL: http://localhost:8080/specie-tabella
+Configurare il database nel file application.properties
+
+Avviare l'applicazione Spring Boot
+
+Accedere alle pagine dell'applicazione:
+
+🌐 Pagine web
+
+Gestione specie
+Pagina principale per la gestione delle specie: creazione, modifica, rimozione
+http://localhost:8080/specie-tabella
 
 Gestione animali
-- Pagina per la gestione degli animali: visualizzazione e modifica dei dati.
-URL: http://localhost:8080/animali-tabella
+Pagina per la gestione degli animali: visualizzazione, modifica
+http://localhost:8080/animali-tabella
 
-## Autore
+🔗 API REST (JSON)
+
+Tutte le specie: http://localhost:8080/specie
+
+Specie per ID: http://localhost:8080/specie/{id}
+
+Tutti gli animali: http://localhost:8080/animali
+
+Animale per ID: http://localhost:8080/animali/{id}
+
+Esempio per ottenere la specie con ID 1:
+http://localhost:8080/specie/1
+
+Esempio per ottenere l’animale con ID 1:
+http://localhost:8080/animali/1
+
+Autore
 Cristian Bruno
-   
